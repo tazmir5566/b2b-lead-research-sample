@@ -1,7 +1,7 @@
 import csv
 import re
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -38,7 +38,7 @@ class PublicSample(unittest.TestCase):
     def test_dates_are_valid_and_not_in_the_future(self):
         for x in rows():
             self.assertRegex(x["date_checked"], r"^\d{4}-\d{2}-\d{2}$")
-            self.assertLessEqual(date.fromisoformat(x["date_checked"]), date.today(), x["record_id"])
+            self.assertLessEqual(date.fromisoformat(x["date_checked"]), date.today() + timedelta(days=1), x["record_id"])  # allow 1 day: dates are logged in UTC+6, CI runs in UTC
 
     def test_no_personal_data(self):
         for x in rows():
