@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tazmir5566/b2b-lead-research-sample/schema/lead-record.schema.json",
+  "title": "B2B Lead Warriors lead record (delivery format v1)",
+  "description": "One row of a delivered prospect list. Every value is a string because the file is a CSV; empty string means 'not provided'. Source, date and verification details are separate fields so each can be audited on its own.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id", "data_origin", "synthetic_notice", "company_name", "website", "industry",
+    "employee_range", "city", "state", "country", "contact_first_name", "contact_last_name",
+    "job_title", "contact_source_type", "contact_source_url", "contact_source_date",
+    "business_email", "email_source_type", "email_source_url", "email_source_date",
+    "email_verification_status", "email_verification_tool", "email_verification_date",
+    "phone", "phone_status", "phone_source_type", "phone_source_url", "phone_source_date",
+    "research_notes"
+  ],
+  "properties": {
+    "record_id": {"type": "string", "pattern": "^[A-Z]{2}-[0-9]{3,}$", "description": "Unique ID, e.g. LR-001"},
+    "data_origin": {"type": "string", "enum": ["Synthetic", "Researched", "Client-provided"]},
+    "synthetic_notice": {"type": "string", "description": "Required text when data_origin is Synthetic; empty otherwise"},
+    "company_name": {"type": "string", "minLength": 1},
+    "website": {"type": "string", "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$", "description": "Bare lowercase domain"},
+    "industry": {"type": "string"},
+    "employee_range": {"type": "string", "pattern": "^([0-9][0-9,]*-[0-9][0-9,]*|[0-9][0-9,]*\\+)?$", "description": "Headcount band as found. Never converted to a single number"},
+    "city": {"type": "string"},
+    "state": {"type": "string", "pattern": "^([A-Z]{2})?$", "description": "Two-letter US state code; leave empty for non-US records and use the region elsewhere"},
+    "country": {"type": "string"},
+    "contact_first_name": {"type": "string"},
+    "contact_last_name": {"type": "string"},
+    "job_title": {"type": "string"},
+    "contact_source_type": {"type": "string", "description": "Where name and title were found, e.g. Company website, LinkedIn (manual), Client-provided"},
+    "contact_source_url": {"type": "string", "pattern": "^(https?://[^\\s]+)?$"},
+    "contact_source_date": {"type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$", "description": "Date the details were seen at the source (YYYY-MM-DD)"},
+    "business_email": {"type": "string", "pattern": "^([^@\\s]+@[^@\\s]+\\.[^@\\s]+)?$"},
+    "email_source_type": {"type": "string"},
+    "email_source_url": {"type": "string", "pattern": "^(https?://[^\\s]+)?$"},
+    "email_source_date": {"type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"},
+    "email_verification_status": {"type": "string", "enum": ["Verified", "Catch-all / Uncertain", "Invalid", "Not found", "Not checked"]},
+    "email_verification_tool": {"type": "string"},
+    "email_verification_date": {"type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"},
+    "phone": {"type": "string"},
+    "phone_status": {"type": "string", "enum": ["", "Sourced", "Checked"]},
+    "phone_source_type": {"type": "string"},
+    "phone_source_url": {"type": "string", "pattern": "^(https?://[^\\s]+)?$"},
+    "phone_source_date": {"type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"},
+    "research_notes": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"data_origin": {"const": "Synthetic"}}},
+      "then": {
+        "properties": {
+          "synthetic_notice": {"minLength": 1},
+          "email_verification_status": {"const": "Not checked"},
+          "email_verification_tool": {"const": ""},
+          "email_verification_date": {"const": ""},
+          "phone": {"const": ""}
+        }
+      },
+      "else": {
+        "properties": {
+          "synthetic_notice": {"const": ""},
+          "contact_source_type": {"minLength": 1},
+          "contact_source_date": {"minLength": 1}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"email_verification_status": {"enum": ["Verified", "Catch-all / Uncertain", "Invalid"]}}},
+      "then": {"properties": {"email_verification_tool": {"minLength": 1}, "email_verification_date": {"minLength": 1}, "business_email": {"minLength": 1}}}
+    },
+    {
+      "if": {"properties": {"business_email": {"minLength": 1}, "data_origin": {"enum": ["Researched", "Client-provided"]}}, "required": ["business_email", "data_origin"]},
+      "then": {"properties": {"email_source_type": {"minLength": 1}, "email_source_date": {"minLength": 1}}}
+    },
+    {
+      "if": {"properties": {"phone": {"minLength": 1}}, "required": ["phone"]},
+      "then": {"properties": {"phone_status": {"enum": ["Sourced", "Checked"]}, "phone_source_type": {"minLength": 1}, "phone_source_date": {"minLength": 1}}}
+    }
+  ]
+}

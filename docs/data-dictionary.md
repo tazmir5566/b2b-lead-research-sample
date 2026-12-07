@@ -2,6 +2,8 @@
 
 Columns in [`../data/sample-prospect-list.csv`](../data/sample-prospect-list.csv). All values are synthetic.
 
+This is the original demo layout. The delivery layout with separate source, date and verification columns is described in [`schema.md`](schema.md).
+
 | Column | Description | Format / example |
 | --- | --- | --- |
 | `record_id` | Unique ID for each row | `LR-001` |
@@ -24,9 +26,10 @@ Columns in [`../data/sample-prospect-list.csv`](../data/sample-prospect-list.csv
 
 | Label | Meaning |
 | --- | --- |
-| Valid | Passed an email verification check on the stated date |
-| Catch-all / Risky | The mail server accepts all addresses, so the result is uncertain |
+| Verified | Passed an email verification check on the stated date (earlier called "Valid") |
+| Catch-all / Uncertain | The mail server accepts all addresses, or the result is uncertain. Never presented as verified |
 | Invalid | Failed verification; not recommended for sending |
+| Not found | No email was found for the contact |
 | Not checked | Sourced but not yet verified |
 
 Phone numbers, when included in real work, are marked as *sourced* unless they have been checked separately. A sourced number is not confirmed as active.

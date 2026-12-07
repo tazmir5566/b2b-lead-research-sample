@@ -1,0 +1,6 @@
+# Real client data must never be committed to this public repository.
+*.local.csv
+*.private.csv
+.env
+__pycache__/
+*.pyc
