@@ -2,7 +2,7 @@
 
 A demonstration of how a targeted B2B prospect list is structured, documented and quality-checked before delivery.
 
-> **Synthetic data notice:** Every company, person, website and email in this repository is fictional. Domains use the reserved `.example` top-level domain, so none of them can receive mail. This is a demonstration project, not paid client work, and no record has been verified.
+> **Synthetic data notice:** Except for `data/public-company-sample.csv`, every company, person, website and email in this repository is fictional. Domains use the reserved `.example` top-level domain, so none of them can receive mail. This is a demonstration project, not paid client work, and no record has been verified.
 
 ## Example brief
 
@@ -23,6 +23,7 @@ A demonstration of how a targeted B2B prospect list is structured, documented an
 | [`docs/quality-checklist.md`](docs/quality-checklist.md) | Checks run before a list is delivered |
 | [`docs/schema.md`](docs/schema.md) | Delivery layout with separate source, date and verification fields, plus CRM field mappings |
 | [`schema/lead-record.schema.json`](schema/lead-record.schema.json) | The same layout as a JSON Schema |
+| [`data/public-company-sample.csv`](data/public-company-sample.csv) | Five real companies, company-level facts only, each with its source page and date. The only non-synthetic file here (see [`docs/public-sample.md`](docs/public-sample.md)) |
 | [`data/sample-delivery-format.csv`](data/sample-delivery-format.csv) | The 15 fictional records in the delivery layout, with a synthetic notice on every row |
 
 ## How a real list differs
